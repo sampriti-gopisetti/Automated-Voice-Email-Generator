@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualizations</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        header {
+            background: #1e1e1e;
+            padding: 20px;
+            text-align: center;
+            color: #ff4081;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1e1e1e;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: #ff4081;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .nav a:hover {
+            color: #ff80ab;
+        }
+        h1, h2 {
+            font-family: 'Helvetica', sans-serif;
+            color: #ffeb3b;
+        }
+        h2 {
+            margin-top: 40px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        img:hover {
+            transform: scale(1.05);
+        }
+        .caption {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #b0bec5;
+        }
+        footer {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        @media (max-width: 600px) {
+            .nav a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Data Visualizations</h1>
+    </header>
+
+    <div class="container">
+        <div class="nav">
+            <a href="#email-types">Email Types</a>
+            <a href="#keywords">Top Keywords</a>
+            <a href="#email-lengths">Email Lengths</a>
+            <a href="#unique-keywords">Unique Keywords</a>
+        </div>
+        
+        <h2 id="email-types">Distribution of Email Types</h2>
+        <img src="{{ MEDIA_URL }}plots/email_types_distribution.png" alt="Distribution of Email Types">
+        <div class="caption">Visual representation of different types of emails.</div>
+        
+        <h2 id="keywords">Top 20 Keywords in the Dataset</h2>
+        <img src="{{ MEDIA_URL }}plots/top_keywords.png" alt="Top 20 Keywords in the Dataset">
+        <div class="caption">Most frequently used keywords across the dataset.</div>
+        
+        <h2 id="email-lengths">Distribution of Email Lengths</h2>
+        <img src="{{ MEDIA_URL }}plots/email_lengths_distribution.png" alt="Distribution of Email Lengths">
+        <div class="caption">Length distribution of the emails analyzed.</div>
+        
+        <h2 id="unique-keywords">Distribution of Number of Unique Keywords per Email</h2>
+        <img src="{{ MEDIA_URL }}plots/unique_keywords_distribution.png" alt="Distribution of Number of Unique Keywords per Email">
+        <div class="caption">Analysis of unique keywords found in each email.</div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Data Visualizations Inc.</p>
+    </footer>
+</body>
+</html>
