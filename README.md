@@ -60,9 +60,3 @@ This project is an Automated Voice Email Generator that leverages data science a
 - Email types distribution
 - Top keywords
 - Unique keywords distribution
-
-## License
-This project is licensed under the MIT License.
-
-## Author
-Sampriti Gopisetti
