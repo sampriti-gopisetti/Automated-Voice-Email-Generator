@@ -77,6 +77,7 @@
             }
         }
     </style>
+    {% load static %}
 </head>
 <body>
     <header>
@@ -85,6 +86,7 @@
 
     <div class="container">
         <div class="nav">
+            <a href="{% url 'home' %}">Home</a>
             <a href="#email-types">Email Types</a>
             <a href="#keywords">Top Keywords</a>
             <a href="#email-lengths">Email Lengths</a>

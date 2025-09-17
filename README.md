@@ -55,6 +55,19 @@ This project is an Automated Voice Email Generator that leverages data science a
 - Predict email responses using the trained model
 - Download or listen to generated audio responses
 
+## Configuration
+- In `myproject/views.py`, set your Gmail/app credentials for sending emails:
+   - Replace `SMTP_USERNAME` with your own email address.
+   - Replace `SMTP_PASSWORD` with your Gmail App Password (recommended) or SMTP password.
+- Also update the `email_data` mapping to include your friend's name as the key and their email address as the value. Example:
+   ```python
+   email_data = {
+         'john': 'john@example.com',
+         'jane': 'jane@example.com',
+   }
+   ```
+Note: For Gmail, you must use an App Password if 2-Step Verification is enabled.
+
 ## Visualizations
 - Email lengths distribution
 - Email types distribution

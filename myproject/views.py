@@ -13,6 +13,7 @@ from email.mime.text import MIMEText
 from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.shortcuts import render, redirect
+from django.urls import reverse
 from collections import Counter
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
@@ -20,12 +21,13 @@ from sklearn.pipeline import make_pipeline
 from django.conf import settings
 from datetime import datetime, timedelta
 import matplotlib
+import traceback
 
 matplotlib.use('Agg')  # Ensure this is set before importing pyplot
 
-# Load the pre-trained model
-model_filename = os.path.join('media', r'C:\Users\samar.LAPTOP-SGU6L41S\Documents\DS1\DataScienceProject\email_prediction_model.pkl')
-model = joblib.load(model_filename)
+# Load the pre-trained model from MEDIA_ROOT by default
+model_path = os.path.join(settings.MEDIA_ROOT, 'email_prediction_model.pkl')
+model = joblib.load(model_path) if os.path.exists(model_path) else None
 
 def respond(response_text):
     try:
@@ -47,8 +49,8 @@ def predict_mail(keywords):
 def send_email(subject, body, to_email):
     SMTP_SERVER = 'smtp.gmail.com'
     SMTP_PORT = 587
-    SMTP_USERNAME = 'samarthmandegere@gmail.com'  # Replace with your Gmail address
-    SMTP_PASSWORD = 'teii htry lzxj fpjn'  # Replace with your app-specific password
+    SMTP_USERNAME = 'your_email'  # Replace with your Gmail address
+    SMTP_PASSWORD = 'your_app_specific_password'  # Replace with your app-specific password
 
     from_email = SMTP_USERNAME
 
@@ -69,9 +71,7 @@ def send_email(subject, body, to_email):
         print(f'Failed to send email: {e}')
         return f'Failed to send email: {e}'
 
-email_data = {'sampriti': 'sampriti.gopisetti@gmail.com',
-              'samarth': 'samarthmandegere@gmail.com',
-              'sahit': 'sahit30603@gmail.com'}
+email_data = {'name': 'email@example.com'}
 
 def extract_subject(mail_content):
     lines = mail_content.split('\n')
@@ -92,7 +92,7 @@ def process_speech(request):
                 if "exit" in command:
                     respond("Goodbye!, Exiting the application")
                     perform_data_visualization_and_model_training()
-                    return JsonResponse({"message": "Application exiting...", "redirect": "/visualizations/"})
+                    return JsonResponse({"message": "Application exiting...", "redirect": reverse('visualizations')})
                 
                 elif "don't" in command or "dont" in command:
                     respond("Nice trick! wont send")
@@ -173,7 +173,7 @@ def perform_data_visualization_and_model_training():
     os.makedirs(plot_dir, exist_ok=True)
 
     # Load the CSV file
-    file_path = 'Dataset.csv'
+    file_path = os.path.join(settings.BASE_DIR, 'Dataset.csv')
     data = pd.read_csv(file_path)
 
     # Combine 'Type' and 'Keywords' into a single feature

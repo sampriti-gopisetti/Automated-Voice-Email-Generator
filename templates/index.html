@@ -70,6 +70,7 @@
             }
         }
     </style>
+    {% load static %}
 </head>
 <body>
     <div class="container">
@@ -92,7 +93,7 @@
         let isListening = false;
         const responseAudio = document.getElementById('response-audio');
 
-        async function fetchWithCsrf(url, options = {}) {
+    async function fetchWithCsrf(url, options = {}) {
             options.headers = {
                 'Content-Type': 'application/json',
                 'X-CSRFToken': csrfToken,
@@ -108,14 +109,14 @@
             document.getElementById('status').textContent = 'Listening...';
             console.log('Listening started...');
             try {
-                const data = await fetchWithCsrf('/listen_for_command/', { method: 'POST' });
+                const data = await fetchWithCsrf('{% url "listen_for_command" %}', { method: 'POST' });
                 console.log('Command data received:', data);
 
                 if (data.command) {
                     document.getElementById('recognized-content').textContent = data.command;  // Display recognized text
                     console.log('Recognized command:', data.command);
                     
-                    const result = await fetchWithCsrf('/process_speech/', {
+                    const result = await fetchWithCsrf('{% url "process_speech" %}', {
                         method: 'POST',
                         body: JSON.stringify({ command: data.command })
                     });
@@ -176,14 +177,14 @@
 
             try {
                 while (isListening) {
-                    const data = await fetchWithCsrf('/listen_for_command/', { method: 'POST' });
+                    const data = await fetchWithCsrf('{% url "listen_for_command" %}', { method: 'POST' });
                     console.log('Command data received:', data);
 
                     if (data.command) {
                         document.getElementById('recognized-content').textContent = data.command;  // Display recognized text
                         console.log('Recognized command:', data.command);
                         
-                        const result = await fetchWithCsrf('/process_speech/', {
+                        const result = await fetchWithCsrf('{% url "process_speech" %}', {
                             method: 'POST',
                             body: JSON.stringify({ command: data.command })
                         });

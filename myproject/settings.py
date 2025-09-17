@@ -45,6 +45,9 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                # Provide STATIC_URL and MEDIA_URL in templates automatically
+                'django.template.context_processors.static',
+                'django.template.context_processors.media',
             ],
         },
     },
